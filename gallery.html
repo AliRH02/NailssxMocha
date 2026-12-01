@@ -125,9 +125,10 @@
 
 
 <div id="lightbox">
-<button class="prev" onclick="showPrev(event)">❮</button>
-<img id="lightbox-img">
-<button class="next" onclick="showNext(event)">❯</button>
+  <button class="prev" onclick="showPrev(event)">❮</button>
+  <img id="lightbox-img">
+  <button class="next" onclick="showNext(event)">❯</button>
+  <div class="lightbox-dots" id="lightbox-dots"></div>
 </div>
 </section>
 </main>
@@ -177,9 +178,46 @@ filterButtons.forEach(button => {
     });
 
     currentIndex = 0;
+    updateLightboxDots();
   });
 });
 
+
+   // =========================
+// LIGHTBOX DOTS
+// =========================
+
+function updateLightboxDots() {
+  const dotsContainer = document.getElementById("lightbox-dots");
+
+  dotsContainer.innerHTML = "";
+
+  visibleImages.forEach((img, index) => {
+    const dot = document.createElement("button");
+
+    dot.classList.add("lightbox-dot");
+
+    if (index === currentIndex) {
+      dot.classList.add("active");
+    }
+
+    dot.setAttribute("aria-label", `Image ${index + 1}`);
+
+    dot.addEventListener("click", (e) => {
+      e.stopPropagation();
+
+      currentIndex = index;
+
+      const lightboxImg = document.getElementById("lightbox-img");
+      lightboxImg.src = visibleImages[currentIndex].src;
+
+      resetZoom();
+      updateLightboxDots();
+    });
+
+    dotsContainer.appendChild(dot);
+  });
+}
 
 // =========================
 // OPEN IMAGE
@@ -194,6 +232,7 @@ function openImage(img) {
   if (currentIndex === -1) return;
 
   lightboxImg.src = visibleImages[currentIndex].src;
+  updateLightboxDots();
   lightbox.style.display = "flex";
 
   setTimeout(() => {
@@ -232,6 +271,7 @@ function changeImage(direction) {
     }
 
     img.src = visibleImages[currentIndex].src;
+    updateLightboxDots();
 
     img.classList.remove("slide-out-left", "slide-out-right");
     img.classList.add("slide-in");
