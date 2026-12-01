@@ -982,24 +982,29 @@ footer p {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   margin: 0 auto 20px;
 }
 
 .tier-dot {
-  width: 9px;
-  height: 9px;
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
   padding: 0;
+  margin: 0;
   border: none;
   border-radius: 50%;
   background: #D8BFCB;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .tier-dot.active {
-  background: #FC98C9;
-  transform: scale(1.25);
+  background: var(--primary);
+  transform: scale(1.35);
 }
 
   .tier-title {
