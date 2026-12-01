@@ -930,19 +930,81 @@ footer p {
   .service-info h3 {
     font-size: 15px;
   }
-    .tier-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-    max-width: 450px;
-  }
+    /* =========================
+   MOBILE TIER CAROUSEL
+========================= */
 
-  .tier-card {
-    padding: 22px;
-  }
+.tier-grid {
+  display: flex;
+  gap: 15px;
+  max-width: 450px;
+  width: 100%;
+  margin: 0 auto;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: none;
+}
+
+.tier-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.tier-card {
+  flex: 0 0 100%;
+  min-width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  padding: 22px;
+  transform: none;
+}
+
+.tier-swipe-hint {
+  display: block;
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  color: #6D5A60;
+  margin: 15px auto 12px;
+}
+
+.tier-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 12px auto 5px;
+}
+
+.tier-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #D8B9C7;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tier-dot.active {
+  background: #FC98C9;
+  transform: scale(1.35);
+}
 
   .tier-title {
     font-size: 34px;
   }
+
+   .tier-swipe-hint,
+.tier-dots {
+  display: none;
+}
+   
    .view-policy-btn {
   margin-top: 20px;
 }
