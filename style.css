@@ -937,12 +937,17 @@ footer p {
   }
    /* MOBILE TIER CAROUSEL */
 .tier-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  max-width: 950px;
-  margin: 0 auto;
-  align-items: stretch;
+    display: flex;
+    gap: 15px;
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
 }
 
 .tier-grid::-webkit-scrollbar {
