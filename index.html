@@ -381,24 +381,25 @@ window.addEventListener("scroll", () => {
   });
 });
 
-  document.addEventListener("DOMContentLoaded", () => {
+
+document.addEventListener("DOMContentLoaded", () => {
   const tierGrid = document.querySelector(".tier-grid");
   const tierCards = document.querySelectorAll(".tier-card");
   const tierDots = document.querySelectorAll(".tier-dot");
 
   if (!tierGrid || !tierCards.length || !tierDots.length) return;
 
+  // Update the active dot based on the visible tier card
   function updateTierDots() {
-    const gridCenter =
-      tierGrid.getBoundingClientRect().left +
-      tierGrid.getBoundingClientRect().width / 2;
+    const gridRect = tierGrid.getBoundingClientRect();
+    const gridCenter = gridRect.left + gridRect.width / 2;
 
     let activeIndex = 0;
     let closestDistance = Infinity;
 
     tierCards.forEach((card, index) => {
-      const rect = card.getBoundingClientRect();
-      const cardCenter = rect.left + rect.width / 2;
+      const cardRect = card.getBoundingClientRect();
+      const cardCenter = cardRect.left + cardRect.width / 2;
       const distance = Math.abs(gridCenter - cardCenter);
 
       if (distance < closestDistance) {
@@ -412,16 +413,26 @@ window.addEventListener("scroll", () => {
     });
   }
 
+  // Update dots while swiping
   tierGrid.addEventListener("scroll", updateTierDots);
 
+  // Click a dot to navigate to its tier
   tierDots.forEach(dot => {
     dot.addEventListener("click", () => {
       const index = Number(dot.dataset.tierIndex);
       const card = tierCards[index];
 
       if (card) {
+        const gridRect = tierGrid.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+
+        const scrollPosition =
+          tierGrid.scrollLeft +
+          (cardRect.left - gridRect.left) -
+          (gridRect.width - cardRect.width) / 2;
+
         tierGrid.scrollTo({
-          left: card.offsetLeft - tierGrid.offsetLeft,
+          left: scrollPosition,
           behavior: "smooth"
         });
       }
@@ -429,8 +440,10 @@ window.addEventListener("scroll", () => {
   });
 
   window.addEventListener("resize", updateTierDots);
+
   updateTierDots();
 });
+
 
 </script>
 <script src="js/language.js"></script>
