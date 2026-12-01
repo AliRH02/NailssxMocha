@@ -865,7 +865,12 @@ footer p {
 
   }
 
-  nav a,
+  nav a {
+    margin: 0;
+    padding: 6px 8px;
+    font-size: 14px;
+}
+   
   .book-btn {
     margin: 2px;                  
     white-space: nowrap;         
@@ -935,17 +940,18 @@ footer p {
   .service-info h3 {
     font-size: 15px;
   }
-   /* MOBILE TIER CAROUSEL */
+/* =========================
+   MOBILE TIER CAROUSEL
+========================= */
+
 .tier-grid {
     display: flex;
-    gap: 15px;
-    max-width: 450px;
-    width: 100%;
-    margin: 0 auto;
     overflow-x: auto;
-    overflow-y: hidden;
+    gap: 15px;
+    max-width: 100%;
+    padding: 10px 5px 20px;
+    margin: 0;
     scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
 }
@@ -980,22 +986,6 @@ footer p {
     align-items: center;
     gap: 10px;
     margin: 0 auto 20px;
-}
-
-.tier-dot {
-    width: 9px;
-    height: 9px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: #D8B9C7;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.tier-dot.active {
-    background: #FC98C9;
-    transform: scale(1.35);
 }
 
   .tier-title {
