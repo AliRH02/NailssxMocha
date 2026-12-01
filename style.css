@@ -978,14 +978,28 @@ footer p {
     text-align: center;
     margin: 0 auto 5px;
 }
-
-/* Navigation dots */
 .tier-dots {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 20px;
+}
+
+.tier-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #D8BFCB;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.tier-dot.active {
+  background: #FC98C9;
+  transform: scale(1.25);
 }
 
   .tier-title {
