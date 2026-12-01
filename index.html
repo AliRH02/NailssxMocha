@@ -389,7 +389,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!tierGrid || !tierCards.length || !tierDots.length) return;
 
-  // Update the active dot based on the visible tier card
   function updateTierDots() {
     const gridRect = tierGrid.getBoundingClientRect();
     const gridCenter = gridRect.left + gridRect.width / 2;
@@ -398,8 +397,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let closestDistance = Infinity;
 
     tierCards.forEach((card, index) => {
-      const cardRect = card.getBoundingClientRect();
-      const cardCenter = cardRect.left + cardRect.width / 2;
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
       const distance = Math.abs(gridCenter - cardCenter);
 
       if (distance < closestDistance) {
@@ -413,29 +412,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Update dots while swiping
-  tierGrid.addEventListener("scroll", updateTierDots);
+  tierGrid.addEventListener("scroll", updateTierDots, {
+    passive: true
+  });
 
-  // Click a dot to navigate to its tier
   tierDots.forEach(dot => {
     dot.addEventListener("click", () => {
       const index = Number(dot.dataset.tierIndex);
       const card = tierCards[index];
 
-      if (card) {
-        const gridRect = tierGrid.getBoundingClientRect();
-        const cardRect = card.getBoundingClientRect();
+      if (!card) return;
 
-        const scrollPosition =
-          tierGrid.scrollLeft +
-          (cardRect.left - gridRect.left) -
-          (gridRect.width - cardRect.width) / 2;
+      const gridRect = tierGrid.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
 
-        tierGrid.scrollTo({
-          left: scrollPosition,
-          behavior: "smooth"
-        });
-      }
+      const targetPosition =
+        tierGrid.scrollLeft +
+        cardRect.left -
+        gridRect.left -
+        (gridRect.width - cardRect.width) / 2;
+
+      tierGrid.scrollTo({
+        left: targetPosition,
+        behavior: "smooth"
+      });
     });
   });
 
