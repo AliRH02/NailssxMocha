@@ -374,6 +374,57 @@ window.addEventListener("scroll", () => {
   });
 });
 
+  document.addEventListener("DOMContentLoaded", () => {
+  const tierGrid = document.querySelector(".tier-grid");
+  const tierCards = document.querySelectorAll(".tier-card");
+  const tierDots = document.querySelectorAll(".tier-dot");
+
+  if (!tierGrid || !tierCards.length || !tierDots.length) return;
+
+  function updateTierDots() {
+    const gridCenter =
+      tierGrid.getBoundingClientRect().left +
+      tierGrid.getBoundingClientRect().width / 2;
+
+    let activeIndex = 0;
+    let closestDistance = Infinity;
+
+    tierCards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
+      const distance = Math.abs(gridCenter - cardCenter);
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        activeIndex = index;
+      }
+    });
+
+    tierDots.forEach((dot, index) => {
+      dot.classList.toggle("active", index === activeIndex);
+    });
+  }
+
+  tierGrid.addEventListener("scroll", updateTierDots);
+
+  tierDots.forEach(dot => {
+    dot.addEventListener("click", () => {
+      const index = Number(dot.dataset.tierIndex);
+      const card = tierCards[index];
+
+      if (card) {
+        tierGrid.scrollTo({
+          left: card.offsetLeft - tierGrid.offsetLeft,
+          behavior: "smooth"
+        });
+      }
+    });
+  });
+
+  window.addEventListener("resize", updateTierDots);
+  updateTierDots();
+});
+
 </script>
 <script src="js/language.js"></script>
 <script src="js/theme_manager.js"></script>
